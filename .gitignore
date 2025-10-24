@@ -135,7 +135,9 @@ celerybeat.pid
 *.sage.py
 
 # Environments
+backend/.env
 .env
+.env.bot
 .envrc
 .venv
 env/
@@ -143,6 +145,13 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+
+# Environments
+car-selection-bot/
+.env.bot
+
+car-selection-bot/frontend
+.env
 
 # Spyder project settings
 .spyderproject
