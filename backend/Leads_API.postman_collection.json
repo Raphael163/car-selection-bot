@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "Leads API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health", ""]
+        }
+      }
+    },
+    {
+      "name": "API Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "Create Lead",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Telegram-User-Id",
+            "value": "123456789"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"brand_model\": \"Tesla Model 3\",\n  \"budget_value\": 45000,\n  \"year_min\": 2020,\n  \"year_max\": 2023,\n  \"contact_name\": \"John Doe\",\n  \"contact_phone\": \"+1234567890\",\n  \"contact_email\": \"john@example.com\",\n  \"exterior_color\": \"Midnight Silver\",\n  \"interior\": \"Black Premium\",\n  \"options\": [\"Autopilot\", \"Premium Audio\"],\n  \"priority\": [\"Performance\"],\n  \"budget_include\": [\"Insurance\", \"Registration\"],\n  \"notes\": \"Urgent purchase\",\n  \"tg_user_id\": 123456789,\n  \"tg_username\": \"johndoe\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/leads/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "leads", ""]
+        }
+      }
+    },
+    {
+      "name": "List Leads",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/leads/list/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "leads", "list", ""]
+        }
+      }
+    },
+    {
+      "name": "Get Lead by UID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/leads/LD-20251018-001/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "leads", "LD-20251018-001", ""]
+        }
+      }
+    }
+  ]
+}
