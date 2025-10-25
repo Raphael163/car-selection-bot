@@ -324,19 +324,20 @@ useEffect(() => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
-      <Container maxWidth="sm" className="py-6">
-        <ProgressBar
-          currentStep={currentStep}
-          totalSteps={TOTAL_STEPS}
-        />
+         <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 pb-20">
+            <Container maxWidth="sm" className="py-8">
+              <ProgressBar
+                currentStep={currentStep}
+                totalSteps={TOTAL_STEPS}
+              />
 
-        <Box className="bg-white rounded-lg shadow-lg p-6">
-          {submitError && (
-            <Alert severity="error" className="mb-4" onClose={() => setSubmitError(null)}>
-              {t('error_message')}
-            </Alert>
-          )}
+              <Box
+                className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-500 border border-gray-100"
+                sx={{
+                  background: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)',
+                  backdropFilter: 'blur(10px)',
+                }}
+              >
 
           {renderStep()}
 

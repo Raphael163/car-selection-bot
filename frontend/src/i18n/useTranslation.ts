@@ -7,7 +7,7 @@ export const useTranslation = () => {
   const lang = useMemo<Language>(() => {
     const params = new URLSearchParams(window.location.search);
     const langParam = params.get('lang');
-    return langParam === 'ru' ? 'ru' : 'en';
+    return langParam === 'en' ? 'en' : 'ru';
   }, []);
 
   const t = (key: TranslationKey): any => {
