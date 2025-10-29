@@ -153,6 +153,10 @@ car-selection-bot/
 car-selection-bot/frontend
 .env
 
+ai control claude.md
+car-selection-bot
+CLAUDE.md
+
 # Spyder project settings
 .spyderproject
 .spyproject
