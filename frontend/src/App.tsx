@@ -324,26 +324,54 @@ useEffect(() => {
   }
 
   return (
-         <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 pb-20">
-            <Container maxWidth="sm" className="py-8">
-              <ProgressBar
-                currentStep={currentStep}
-                totalSteps={TOTAL_STEPS}
-              />
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 pb-20 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
+        <div className="absolute top-40 right-10 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <div className="absolute -bottom-8 left-1/2 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse" style={{ animationDelay: '2s' }}></div>
+      </div>
 
-              <Box
-                className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-500 border border-gray-100"
-                sx={{
-                  background: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)',
-                  backdropFilter: 'blur(10px)',
-                }}
-              >
+      <Container maxWidth="sm" className="py-8 relative z-10">
+        <ProgressBar
+          currentStep={currentStep}
+          totalSteps={TOTAL_STEPS}
+        />
 
+        <Box
+          className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-500 border border-gray-100 animate-fadeIn"
+          sx={{
+            background: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)',
+            backdropFilter: 'blur(10px)',
+            position: 'relative',
+            overflow: 'hidden',
+            '&::before': {
+              content: '""',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: '4px',
+              background: 'linear-gradient(90deg, #667eea 0%, #764ba2 50%, #667eea 100%)',
+              backgroundSize: '200% 100%',
+              animation: 'shimmer 3s linear infinite',
+            },
+          }}
+        >
           {renderStep()}
 
           {isSubmitting && (
-            <div className="flex justify-center items-center mt-6">
-              <CircularProgress />
+            <div className="flex flex-col justify-center items-center mt-8 gap-4 animate-fadeIn">
+              <CircularProgress
+                size={60}
+                thickness={4}
+                sx={{
+                  color: '#667eea',
+                }}
+              />
+              <p className="text-gray-600 text-sm font-medium animate-pulse">
+                Submitting your request...
+              </p>
             </div>
           )}
 
@@ -358,6 +386,13 @@ useEffect(() => {
             />
           )}
         </Box>
+
+        {/* Floating help button */}
+        <div className="fixed bottom-24 right-6 z-50">
+          <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full shadow-lg flex items-center justify-center text-white text-xl font-bold cursor-pointer hover:scale-110 transition-transform duration-300 animate-bounce" style={{ animationDuration: '3s' }}>
+            ?
+          </div>
+        </div>
       </Container>
     </div>
   );
